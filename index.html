@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>manci.fm</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="app">
+
+        <!-- Header -->
+        <header>
+
+            <div class="theme-toggle">
+                <button id="theme-button" aria-label="Switch theme">
+
+                    <svg id="sun-icon" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor"
+                        stroke-width="1.7" stroke-linecap="round">
+
+                        <circle cx="12" cy="12" r="4"/>
+
+                        <path d="M12 2v2 M12 20v2
+                                 M2 12h2 M20 12h2
+                                 M5 5l1.5 1.5
+                                 M17.5 17.5L19 19
+                                 M5 19l1.5-1.5
+                                 M17.5 6.5L19 5"/>
+                    </svg>
+
+                    <svg id="moon-icon" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linejoin="round" hidden>
+
+                        <path d="M20.9 13.35
+                                 A9 9 0 0 1 10.65 3.1
+                                 A9 9 0 1 0 20.9 13.35Z"/>
+                    </svg>
+
+                </button>
+            </div>
+
+            <p class="update">last music update: december 15, 2026 </p>
+
+            <div class="logo">
+                <h1>manci.fm</h1>
+
+                <div class="on-air" id="on-air">
+                    <span class="live-dot"></span>
+                    ON AIR
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- Radio -->
+        <div class="radio-scene">
+
+            <!-- Smiski -->
+            <div class="smiski">
+
+                <svg viewBox="0 0 110 130"
+                     aria-hidden="true">
+
+                    <g class="smiski-body"
+                       stroke="#526b43"
+                       stroke-width="4"
+                       stroke-linecap="round"
+                       stroke-linejoin="round">
+
+                        <!-- Body -->
+                        <path d="M34 59
+                                 C17 72 16 99 29 109
+                                 C40 118 64 116 78 103
+                                 L80 72 Z"/>
+
+                        <!-- Head -->
+                        <path d="M34 62
+                                 C15 52 12 28 29 15
+                                 C45 2 72 5 85 20
+                                 C102 40 87 63 70 67
+                                 C57 70 43 68 34 62 Z"/>
+
+                        <!-- Far leg -->
+                        <path d="M65 80
+                                 C72 67 88 72 91 87
+                                 L94 105
+                                 C96 121 76 123 72 110 Z"/>
+
+                        <!-- Arms -->
+                        <!-- Arm resting across knees -->
+                        <path d="M34 79
+                                C43 70 56 71 65 77
+                                C70 81 69 86 64 88
+                                C57 90 48 86 43 84"
+                            fill="none"
+                            stroke-width="3.5"/>
+
+                        <!-- Near leg -->
+                        <path d="M48 94
+                                 C47 79 67 76 74 90
+                                 L78 108
+                                 C80 125 55 127 50 113 Z"/>
+
+                    </g>
+
+                    <!-- Face -->
+                    <circle cx="54" cy="44" r="3"
+                            fill="#526b43"/>
+
+                    <circle cx="77" cy="42" r="3"
+                            fill="#526b43"/>
+
+                    <path d="M64 54 L69 54"
+                          stroke="#526b43"
+                          stroke-width="3"
+                          stroke-linecap="round"/>
+
+                </svg>
+
+                <!-- Glow accents -->
+                <div class="glow-marks">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+            </div>
+
+
+            <!-- Radio accessories -->
+            <div class="antenna"></div>
+            <div class="handle"></div>
+            <div class="radio-shadow"></div>
+
+
+            <!-- Radio body -->
+            <div class="radio">
+
+                <div class="speaker"></div>
+
+                <div class="radio-right">
+
+                    <!-- LCD screen -->
+                    <div class="display">
+                        <div id="frequency">88.1 FM</div>
+                        <div id="station-name">gatekeep</div>
+                    </div>
+
+                    <!-- Power light -->
+                    <div class="power-indicator">
+                        <span id="power-light"></span>
+                        POWER
+                    </div>
+
+                    <!-- Radio knobs -->
+                    <div class="knobs">
+
+                        <div class="knob-group">
+
+                            <button class="knob volume-knob"
+                                    id="volume-knob"
+                                    aria-label="Adjust volume">
+
+                                <span class="pointer"></span>
+
+                            </button>
+
+                            <span>VOLUME</span>
+
+                        </div>
+
+                        <div class="knob-group">
+
+                            <button class="knob tuning-knob"
+                                    id="tuning-knob"
+                                    aria-label="Change station">
+
+                                <span class="pointer"></span>
+
+                            </button>
+
+                            <span>TUNING</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Radio feet -->
+            <div class="foot left-foot"></div>
+            <div class="foot right-foot"></div>
+
+        </div>
+
+
+        <!-- Playback controls -->
+        <div class="controls">
+
+            <button id="power-button">⏻ OFF</button>
+
+            <button id="previous"
+                    aria-label="Previous song">‹</button>
+
+            <button id="next"
+                    aria-label="Next song">›</button>
+
+        </div>
+
+
+        <!-- Volume slider -->
+        <div class="volume-control">
+
+            <span>♩</span>
+
+            <input type="range"
+                   id="volume"
+                   min="0"
+                   max="100"
+                   value="50"
+                   aria-label="Volume">
+
+            <span>♫</span>
+
+        </div>
+
+
+        <!-- Radio stations -->
+        <div class="stations">
+
+            <button class="station active"
+                    data-station="0">88.1</button>
+
+            <button class="station"
+                    data-station="1">92.7</button>
+
+            <button class="station"
+                    data-station="2">96.4</button>
+
+            <button class="station"
+                    data-station="3">99.9</button>
+
+            <button class="station"
+                    data-station="4">101.6</button>
+
+        </div>
+
+
+        <!-- Currently playing -->
+        <div class="now-playing">
+
+            <p id="song-title">tune in to start listening</p>
+
+            <p id="artist"></p>
+
+        </div>
+
+
+        <!-- About me -->
+        <button id="about-button">who is this? ♡</button>
+
+        <div id="about" hidden>
+
+            <p>hi, i'm manci!</p>
+
+<p>selfishly made a radio of my own music, enjoy!</p>
+
+<p>
+    follow my github →
+    <a href="https://github.com/tiedfast" target="_blank" rel="noopener noreferrer">
+        github.com/tiedfast
+    </a>
+</p>
+
+        </div>
+
+
+        <!-- SoundCloud player -->
+        <details class="music-player">
+
+            <summary>powered by SoundCloud ☁</summary>
+
+            <iframe
+                id="player"
+                title="SoundCloud music player"
+                width="100%"
+                height="120"
+                scrolling="no"
+                frameborder="0"
+                allow="autoplay; encrypted-media"
+                src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fmamacitamanci%2Fsets%2Fgatekeep&auto_play=false">
+            </iframe>
+
+        </details>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script src="https://w.soundcloud.com/player/api.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
